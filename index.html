@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Val & Elli 💘</title>
+
+<style>
+body{
+font-family:Arial;
+background:#ffe6f0;
+text-align:center;
+padding:40px;
+overflow-x:hidden;
+}
+
+/* corazones flotando */
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:20px;
+animation:float 10s linear infinite;
+opacity:.6;
+}
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-110vh);}
+}
+
+.container{
+background:white;
+padding:20px;
+border-radius:20px;
+max-width:520px;
+margin:auto;
+box-shadow:0 0 20px rgba(0,0,0,0.1);
+position:relative;
+z-index:2;
+}
+
+img{
+max-width:100%;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+button{
+padding:12px 20px;
+margin:10px;
+border:none;
+border-radius:10px;
+font-size:16px;
+cursor:pointer;
+}
+
+.yes{background:#ff4da6;color:white;}
+.no{background:#ccc;}
+
+.letter{
+max-height:60vh;
+overflow-y:auto;
+text-align:left;
+padding:15px;
+border-radius:15px;
+background:#fff0f6;
+line-height:1.6;
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="love.mp3"></audio>
+
+<div class="container">
+
+<img id="gif" src="https://i.pinimg.com/originals/07/20/0a/07200aaa48fe4874b243f5ab3f5f91cc.gif">
+
+<h2 id="text">
+hey… wait a second 🥺<br>
+i’ve been wanting to ask you something…
+</h2>
+
+<div id="buttons">
+<button class="yes" onclick="yes()">yes 😌</button>
+<button class="no" onclick="no()">no 😶</button>
+</div>
+
+<div id="letter" class="letter">
+<p>
+My precious pookie,<br><br>
+
+Sometimes I find myself thinking about how incredible it is that you exist and how lucky I'm to have you, even with all the miles between us. You have no idea how much I love you and how much I miss you in the simplest moments of the day; when something makes me laugh and I wish I could tell you instantly, when I hear a song I know you would like or when I simply wish I could hug you without having to look at a screen.<br><br>
+
+I wish I could spend more time with you idk see you up close, listen to you without interruptions, walk together without any rush. Because every moment with you even from a distance, feels special and always leaves me wanting more.<br><br>
+
+You are, without a doubt the coolest and most interesting person I have ever met. I love it when you tell me about your hobbies, or when you show me your cards or new toys, when you get excited explaining the things you are passionate about because that is where I see how incredibly intelligent you are. And yes even if you don’t always believe it, to me you are the best writer. I’m fascinated by the way you think, the way you feel and how you turn your ideas into words that stay with me long after I read them (even the smut yeah).<br><br>
+
+I want you to know that even if many things are against us right now (I hate fucking distanceeee and not being rich) I still dream about the day I can be with you look into your eyes and remind you of all this, again and again tell you how valuable you are, how amazing you are and how much you mean to me without distance having the final word.<br><br>
+
+Thank you for existing, for choosing me, for making even the distance feel a little smaller when we talk. I love you more than words can hold and I miss you more than I like to admit.<br><br>
+
+With all my love,<br>
+Your Val
+</p>
+</div>
+
+</div>
+
+<script>
+
+let noCount=0;
+let asked=false;
+
+const gifs={
+intro:"https://i.pinimg.com/originals/07/20/0a/07200aaa48fe4874b243f5ab3f5f91cc.gif",
+question:"https://i.pinimg.com/originals/57/31/8c/57318cd535b1c030d6176315c5503e6b.gif",
+no1:"https://media1.tenor.com/m/vgIJ4uFx7dMAAAAC/piplup-pokemon.gif",
+no2:"https://i.pinimg.com/originals/7a/7b/ce/7a7bcef4dec0942ac341fae95d608143.gif",
+no3:"https://media1.tenor.com/m/N0zIC0jDwBgAAAAC/pokemon-misty.gif",
+yesHappy:"https://i.pinimg.com/originals/f6/38/0a/f6380a894311292381521264bd8a9c22.gif",
+finalRomantic:"https://i.pinimg.com/originals/d5/cf/f5/d5cff5ce9c815361eb680f062ae2a84d.gif",
+finalHappy:"https://i.pinimg.com/originals/75/a0/49/75a04901d93c61a730d28b17864f716b.gif"
+};
+
+function playMusic(){
+document.getElementById("music").play().catch(()=>{});
+}
+
+function no(){
+playMusic();
+noCount++;
+
+if(!asked){
+document.getElementById("gif").src=gifs.question;
+document.getElementById("text").innerHTML=
+"WAIT 😭 I didn't even ask yet...<br>will you be my valentine? 💘";
+asked=true;
+return;
+}
+
+if(noCount==1){
+document.getElementById("gif").src=gifs.no1;
+document.getElementById("text").innerHTML=
+"that hurt my tiny romantic heart 😭";
+}
+
+else if(noCount==2){
+document.getElementById("gif").src=gifs.no2;
+document.getElementById("text").innerHTML=
+"okay… awkward… maybe try again 😶";
+}
+
+else{
+document.getElementById("gif").src=gifs.no3;
+document.getElementById("text").innerHTML=
+"🚨 FINAL LIMIT REACHED 🚨<br>my heart can't survive another no 💀";
+document.body.style.animation="shake .3s 3";
+}
+}
+
+function yes(){
+playMusic();
+
+if(!asked){
+document.getElementById("gif").src=gifs.question;
+document.getElementById("text").innerHTML=
+"before anything…<br>will you be my valentine? 💘";
+asked=true;
+return;
+}
+
+document.getElementById("gif").src=gifs.yesHappy;
+document.getElementById("text").innerHTML=
+"SHE SAID YES 😭💘<br>Val & Elli forever.";
+
+document.getElementById("buttons").style.display="none";
+
+setTimeout(()=>{
+document.getElementById("gif").src=gifs.finalHappy;
+},3000);
+
+setTimeout(()=>{
+document.getElementById("gif").src=gifs.finalRomantic;
+document.getElementById("letter").style.display="block";
+},6000);
+}
+
+/* corazones flotando */
+for(let i=0;i<25;i++){
+let h=document.createElement("div");
+h.className="heart";
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=(10+Math.random()*20)+"px";
+h.innerHTML="💖";
+document.body.appendChild(h);
+}
+
+</script>
+
+</body>
+</html>
